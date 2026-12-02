@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info: {title: Reservations Service, version: 1.0.0}
+paths:
+  /v1/reservations:
+    post:
+      summary: Buat reservasi (mengunci slot)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [treatment_id, therapist_id, slot_start]
+              properties:
+                treatment_id: {type: integer}
+                therapist_id: {type: integer}
+                slot_start: {type: string, format: date-time}
+      responses:
+        "201": {description: "Reservasi DIPESAN, slot terkunci"}
+        "409": {description: "Slot tidak tersedia"}
+        "400": {description: "Input tidak valid"}
+  /v1/reservations/{id}:
+    get:
+      summary: Detail reservasi
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses:
+        "200": {description: "Detail reservasi"}
+        "404": {description: "Tidak ditemukan"}
+  /v1/reservations/{id}/complete:
+    post:
+      summary: Tandai perawatan selesai dan proses pembayaran
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                simulate_payment_fail: {type: boolean, default: false}
+      responses:
+        "200": {description: "Reservasi SELESAI dan lunas"}
+        "402": {description: "Pembayaran gagal, reservasi SELESAI tetapi belum lunas"}
+        "409": {description: "Reservasi tidak berstatus DIPESAN"}
+        "404": {description: "Tidak ditemukan"}
+  /v1/reservations/{id}/cancel:
+    post:
+      summary: Batalkan reservasi oleh salon
+      parameters: [{name: id, in: path, required: true, schema: {type: integer}}]
+      responses:
+        "200": {description: "DIBATALKAN, slot dilepas, dana dikembalikan bila sudah dibayar"}
+        "404": {description: "Tidak ditemukan"}
