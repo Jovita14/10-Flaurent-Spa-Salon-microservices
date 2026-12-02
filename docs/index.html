@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiga Orang, Satu Sistem Reservasi — Digital Storytelling</title>
+<style>
+:root{--ink:#233c35;--sage:#9aaa89;--cream:#f5f2e9;--orange:#a46e4c;--muted:#68766d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}
+.top{position:sticky;top:0;z-index:5;background:#f5f2e9ed;backdrop-filter:blur(12px);border-bottom:1px solid #d9d9cb;font:12px Arial,sans-serif;padding:13px 5%;display:flex;justify-content:space-between}
+.progress{height:3px;background:#ddd}.progress div{height:3px;background:var(--orange);width:0}
+section{padding:76px max(7%,calc((100% - 900px)/2));border-bottom:1px solid #deded2;scroll-margin-top:50px}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange)}
+h1{font-size:clamp(45px,8vw,86px);line-height:.98;letter-spacing:-3px;font-weight:400;margin:22px 0}
+h2{font-size:clamp(34px,5vw,55px);line-height:1.06;letter-spacing:-1.5px;font-weight:400;margin:15px 0}
+p{font:15px/1.85 Arial,sans-serif;color:#59685f}.small{font:12px/1.7 Arial,sans-serif;color:#78847b}
+.hero{min-height:340px;border-radius:18px;background:linear-gradient(130deg,#314d40,#71856d 65%,#b5a98b);padding:30px;display:flex;align-items:end;color:white;position:relative;overflow:hidden;margin-bottom:35px}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff77;border-radius:50%;right:10%;top:15%;box-shadow:0 0 0 30px #ffffff0d,0 0 0 60px #ffffff0d}
+.hero div{position:relative;z-index:1}.tag{display:inline-block;border:1px solid #c9d1c3;padding:7px 12px;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fffdf7;border:1px solid #e4e1d5;border-radius:14px;padding:20px}
+.person{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#e8e8d9;color:#435c49;font-size:28px;margin-bottom:12px}
+.num{font:italic 40px Georgia,serif;color:var(--orange)}
+.dark{background:var(--ink);color:var(--cream);border-radius:15px;padding:25px;margin:25px 0}.dark p{color:#d4ded3}
+.node{border:1px solid #aebca8;border-radius:9px;padding:13px 8px;text-align:center;font:12px Arial,sans-serif;background:#fffdf7;color:var(--ink)}
+.arrow{text-align:center;color:var(--orange);font:22px Arial,sans-serif;padding:4px}
+.step{border-left:2px solid #aab89e;padding:0 0 27px 20px;margin-left:5px;position:relative}.step:before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.metric{font:40px Georgia,serif;color:var(--orange)}
+footer{text-align:center;padding:35px;font:11px Arial,sans-serif;color:#78847b}
+@media(max-width:600px){section{padding:55px 6%}.three{grid-template-columns:1fr}.grid{gap:10px}.card{padding:15px}.hero{min-height:280px}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<div class="top"><b>STORY / RESERVATION</b><span id="counter">01 — 10</span><a href="#akhir" style="color:inherit">AKHIR CERITA ↓</a></div><div class="progress"><div id="bar"></div></div>
+<section id="s1">
+<div class="eyebrow">LAPORAN PROYEK KELOMPOK · IF2578603</div>
+<div class="hero"><div><span class="tag">INOVASI SOLUSI TEKNOLOGI BERBASIS AI</span><h1 style="color:white">Satu sistem.<br>Tiga cerita.</h1><div style="font:11px Arial;letter-spacing:2px">THE RESERVATION TRANSFORMATION</div></div></div>
+<h1>Tiga orang di balik satu sistem reservasi.</h1>
+<p>Sebuah kisah tentang masalah yang terlihat sederhana, keputusan teknologi yang tidak sederhana, dan perjalanan mengubah sistem reservasi menjadi lebih tangguh.</p>
+<div class="grid three">
+<div class="card"><div class="person">L</div><b>Laras</b><div class="small">Pemilik usaha</div></div>
+<div class="card"><div class="person">D</div><b>Dito</b><div class="small">Developer</div></div>
+<div class="card"><div class="person">S</div><b>Sari</b><div class="small">Pelanggan</div></div>
+</div><p class="small">Kelompok 10 ·  · Flaurent Spa Salon</p>
+</section>
+<section id="s2"><div class="eyebrow">02 / THE CONTEXT</div><h2>Sistem yang tumbuh tanpa dirancang ulang.</h2>
+<p>Laras mengelola Flaurent Spa Salon, spa dan perawatan rambut khusus perempuan. Seiring bertambahnya pelanggan, sistem reservasi ikut berkembang. Namun fondasi teknologinya tidak pernah benar-benar dirancang ulang.</p>
+<div class="dark"><div class="eyebrow" style="color:#d4b28d">SUARA LARAS · SIMULASI</div><h2 style="font-size:29px">“Saat akhir pekan, jadwal terapis dan reservasi sering tidak berjalan secepat yang kami butuhkan.”</h2></div>
+<div class="grid"><div class="card"><div class="num">01</div><b>Reservasi melambat</b><p class="small">Pengecekan slot padat pada sore dan akhir pekan.</p></div><div class="card"><div class="num">02</div><b>Rilis berbenturan</b><p class="small">Promo dan jadwal terapis saling mengganggu.</p></div><div class="card"><div class="num">03</div><b>Slot terbuang</b><p class="small">Pelanggan tidak datang, slot terlambat dibuka lagi.</p></div><div class="card"><div class="num">04</div><b>AI tertunda</b><p class="small">Fitur rekomendasi sulit ditambahkan.</p></div></div>
+<p class="small">Catatan: Seluruh kisah adalah skenario simulasi. Angka dan kondisi operasional merupakan estimasi, bukan hasil produksi nyata.</p></section>
+<section id="s3"><div class="eyebrow">03 / THE BREAKING POINT</div><h2>Di mana monolit mulai patah?</h2><p>Semua fungsi berada dalam satu aplikasi dan berbagi satu basis data. Awalnya praktis. Ketika kebutuhan bertambah, ketergantungan menjadi beban.</p>
+<div class="dark"><div class="eyebrow" style="color:#d4b28d;text-align:center">SATU APLIKASI MONOLIT</div><div class="grid"><div class="node">Katalog</div><div class="node">Reservasi</div><div class="node">Pembayaran</div><div class="node">Notifikasi</div><div class="node" style="grid-column:1/-1">Rekomendasi AI</div></div><div class="arrow">↕</div><div class="node">SATU BASIS DATA</div></div>
+<div class="grid"><div><div class="num">01</div><b>Konflik kode dan rilis</b><p class="small">Perubahan satu modul dapat memengaruhi modul lain.</p></div><div><div class="num">02</div><b>Skala per modul sulit</b><p class="small">Semua bagian ikut terbawa saat aplikasi diperbesar.</p></div><div><div class="num">03</div><b>Waktu build panjang</b><p class="small">Perubahan kecil tetap melalui proses build besar.</p></div><div><div class="num">04</div><b>Teknologi seragam</b><p class="small">Pilihan teknologi tiap fungsi menjadi terbatas.</p></div><div><div class="num">05</div><b>Basis data tunggal</b><p class="small">Ketergantungan data menyulitkan pemisahan layanan.</p></div></div></section>
+<section id="s4"><div class="eyebrow">04 / DECISION ONE</div><h2>Memecah, tetapi pelan-pelan.</h2><p>Dito dan Laras menghadapi pilihan: membangun ulang semuanya atau memisahkan bagian yang paling membutuhkan perubahan.</p>
+<div class="card" style="opacity:.75"><b>Big-bang rewrite　× DITOLAK</b><p class="small">Menulis ulang seluruh sistem sekaligus. Risiko tinggi, waktu panjang, dan salon harus tetap beroperasi.</p></div>
+<div class="dark"><b>Strangler Fig Pattern　✓ DIPILIH</b><p>Memisahkan fungsi secara bertahap, sambil mempertahankan sistem lama sampai fungsi penggantinya siap.</p></div>
+<div class="grid three"><div class="card" style="text-align:center">MONOLIT</div><div class="card" style="text-align:center">PEMISAHAN</div><div class="card" style="text-align:center">MICROSERVICES</div></div><p class="small">Strategi dipilih karena tim hanya terdiri dari tiga orang dan operasional reservasi tidak boleh berhenti.</p></section>
+<section id="s5"><div class="eyebrow">05 / DECISION TWO</div><h2>Siapa yang memegang kendali alur reservasi?</h2><p>Transaksi reservasi melibatkan lebih dari satu layanan. Tidak ada satu transaksi basis data yang dapat mengunci semuanya secara atomik.</p>
+<div class="card"><div class="eyebrow">SAGA ORCHESTRATION</div><div class="node">1. Layanan Reservasi memulai proses</div><div class="arrow">↓</div><div class="node">2. Kunci slot jadwal</div><div class="arrow">↓</div><div class="node">3. Konfirmasi reservasi</div><div class="arrow">↓</div><div class="node">4. Perawatan selesai → proses pembayaran</div><div style="background:#f4e8db;padding:15px;border-radius:9px;margin-top:15px;text-align:center;font:12px Arial">JIKA RESERVASI HANGUS / GAGAL<br><span class="arrow">↓</span><br>Transaksi kompensasi → slot dilepas</div></div>
+<div class="card"><b>Kenapa orkestrasi?</b><p class="small">Layanan Reservasi menjadi koordinator. Alur lebih mudah ditelusuri dan dipulihkan oleh tim kecil.</p></div><p class="small">Alternatif yang ditolak: koreografi murni berbasis event. Pola ini mengurangi pengendali pusat, tetapi alur dan pemulihan lebih sulit dilacak.</p></section>
+<section id="s6"><div class="eyebrow">06 / SERVICE BOUNDARIES</div><h2>Satu data, satu pemilik.</h2><p>Setiap layanan bertanggung jawab atas domain dan datanya sendiri. API Gateway menjadi pintu masuk bagi aplikasi pelanggan.</p>
+<div class="dark"><div class="node">Aplikasi pelanggan</div><div class="arrow">↓</div><div class="node">API GATEWAY</div><div class="grid"><div class="node">Katalog<br><small>DB Katalog</small></div><div class="node">Reservasi<br><small>DB Reservasi</small></div><div class="node">Pembayaran<br><small>DB Pembayaran</small></div><div class="node">Notifikasi<br><small>DB Notifikasi</small></div><div class="node" style="grid-column:1/-1">Rekomendasi AI<br><small>DB Rekomendasi</small></div></div></div>
+<div class="card"><b>Aturan utamanya</b><p class="small">Layanan lain tidak membaca atau mengubah basis data milik layanan tetangga secara langsung. Komunikasi dilakukan melalui API atau mekanisme integrasi yang disepakati.</p></div></section>
+<section id="s7"><div class="eyebrow">07 / RISK MANAGEMENT</div><h2>Harga dari memecah sistem.</h2><p>Microservices bukan solusi gratis. Kerumitan berpindah dari kode ke jaringan, data, dan operasi.</p>
+<div class="grid"><div class="card"><b>01 · Latensi antarlayanan</b><p class="small">Batas waktu, retry dengan jeda, dan circuit breaker.</p></div><div class="card"><b>02 · Konsistensi data</b><p class="small">Saga dengan transaksi kompensasi.</p></div><div class="card"><b>03 · Kerumitan operasi</b><p class="small">Docker Compose, health check, dan log dengan trace_id.</p></div><div class="card"><b>04 · Distributed monolith</b><p class="small">Batas layanan berdasarkan domain dan basis data terpisah.</p></div></div></section>
+<section id="s8"><div class="eyebrow">08 / SUCCESS METRICS</div><h2>Seberapa jauh kita dianggap berhasil?</h2><p>Target dibuat terukur supaya keputusan tidak hanya didasarkan pada kesan bahwa sistem baru terlihat lebih modern.</p>
+<div class="grid"><div class="card"><div class="metric">[ISI] ms</div><b>Respons p95</b><p class="small">Pada jam sibuk, di bawah target yang ditentukan.</p></div><div class="card"><div class="metric">[ISI] mnt</div><b>Waktu build</b><p class="small">Durasi build aplikasi.</p></div><div class="card"><div class="metric">5 + 1</div><b>Komponen layanan</b><p class="small">Lima layanan dan satu API Gateway.</p></div><div class="card"><div class="metric">&lt; 3 dtk</div><b>Kompensasi Saga</b><p class="small">Pelepasan slot yang hangus.</p></div></div>
+<div class="card" style="margin-top:15px;background:#e7e7d8"><b>SEMUA ANGKA ADALAH TARGET</b><p class="small">Ganti placeholder dengan hasil pengukuran nyata pada versi akhir. Ukur menggunakan skenario uji dan beban yang konsisten.</p></div></section>
+<section id="s9"><div class="eyebrow">09 / MIGRATION ROADMAP</div><h2>Lima langkah tanpa mematikan salon.</h2><p>Migrasi dilakukan secara bertahap. Setiap langkah memberi ruang untuk menguji layanan baru sebelum fungsi lama dihentikan.</p>
+<div style="margin-top:35px"><div class="step"><div class="eyebrow">TAHAP 01</div><b>Pasang API Gateway</b><p class="small">Letakkan pintu masuk terpusat di depan monolit.</p></div><div class="step"><div class="eyebrow">TAHAP 02</div><b>Pisahkan Rekomendasi AI</b><p class="small">Mulai dari fitur baru dengan risiko migrasi lebih rendah.</p></div><div class="step"><div class="eyebrow">TAHAP 03</div><b>Pisahkan Katalog</b><p class="small">Keluarkan fungsi yang berat pada pembacaan.</p></div><div class="step"><div class="eyebrow">TAHAP 04</div><b>Pisahkan Reservasi & Pembayaran</b><p class="small">Implementasikan koordinasi transaksi melalui Saga.</p></div><div class="step"><div class="eyebrow">TAHAP 05</div><b>Matikan modul lama satu per satu</b><p class="small">Pertahankan bagian monolit jika pemisahannya belum sepadan dengan manfaat dan biayanya.</p></div></div></section>
+<section id="s10"><div class="eyebrow">10 / WHAT'S NEXT</div><h2>Belum semua jawaban kita miliki.</h2><p>Arsitektur baru membawa harapan, tetapi juga pertanyaan yang hanya bisa dijawab melalui pengujian nyata.</p>
+<div class="grid"><div class="card"><div class="num">?</div><b>Apakah latensi terasa oleh pelanggan?</b><p class="small">Apakah perpindahan antarlayanan memperlambat pengalaman reservasi?</p></div><div class="card"><div class="num">?</div><b>Apakah Saga tetap tangguh?</b><p class="small">Bagaimana jika salah satu layanan mati ketika reservasi berlangsung?</p></div><div class="card"><div class="num">?</div><b>Apakah tim mampu mengelolanya?</b><p class="small">Apakah beban operasi masuk akal untuk tim tiga orang?</p></div></div>
+<div class="dark" id="akhir"><div class="eyebrow" style="color:#d4b28d">CATATAN AKHIR · HARI 17–18</div><h2 style="font-size:30px">Arsitektur bukan tujuan akhir. Sistem yang benar-benar bekerja adalah hasil yang ingin dicapai.</h2><p>[Isi dengan kegagalan nyata, hasil pengujian, dan angka terukur pada Hari 17–18.]</p></div>
+<div style="text-align:center;padding:35px 0"><div class="eyebrow">END OF STORY</div><h2>Terima kasih.</h2><p class="small">Laporan Proyek Kelompok · IF2578603<br>Inovasi Solusi Teknologi Berbasis AI</p><a href="#s1" style="color:var(--orange);font:12px Arial">↑ KEMBALI KE AWAL</a></div></section>
+<footer>DIGITAL STORYTELLING · RESERVATION SYSTEM TRANSFORMATION</footer>
+<script>
+const secs=[...document.querySelectorAll('section')],bar=document.getElementById('bar'),counter=document.getElementById('counter');
+function update(){let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55)n=i});counter.textContent=String(n+1).padStart(2,'0')+' — 10';let max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'}addEventListener('scroll',update,{passive:true});update();
+</script>
+</body></html>
