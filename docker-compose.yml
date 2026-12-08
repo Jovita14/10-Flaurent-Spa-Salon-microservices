@@ -1,0 +1,134 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  catalog:
+    build: ./catalog
+    environment:
+      DB_PATH: /data/catalog.db
+    volumes:
+      - catalog-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5001/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  payment:
+    build: ./payment
+    environment:
+      DB_PATH: /data/payment.db
+    volumes:
+      - payment-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5003/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  orders:
+    build: ./orders
+    environment:
+      DB_PATH: /data/orders.db
+      CATALOG_URL: http://catalog:5001
+      PAYMENT_URL: http://payment:5003
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - orders-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      catalog:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5002/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  notification:
+    build: ./notification
+    environment:
+      DB_PATH: /data/notification.db
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - notification-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5004/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  recommender:
+    build: ./recommender
+    environment:
+      DB_PATH: /data/recommender.db
+      REDIS_URL: redis://redis:6379/0
+      CATALOG_URL: http://catalog:5001
+    volumes:
+      - recommender-data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5005/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?isi JWT_SECRET di file .env}
+      GATEWAY_USER: ${GATEWAY_USER:?isi GATEWAY_USER di file .env}
+      GATEWAY_PASSWORD: ${GATEWAY_PASSWORD:?isi GATEWAY_PASSWORD di file .env}
+      CATALOG_URL: http://catalog:5001
+      ORDERS_URL: http://orders:5002
+      PAYMENT_URL: http://payment:5003
+      NOTIFICATION_URL: http://notification:5004
+      RECOMMENDER_URL: http://recommender:5005
+    depends_on:
+      catalog:
+        condition: service_healthy
+      orders:
+        condition: service_healthy
+      payment:
+        condition: service_healthy
+      notification:
+        condition: service_healthy
+      recommender:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  redis-data:
+  catalog-data:
+  payment-data:
+  orders-data:
+  notification-data:
+  recommender-data:
