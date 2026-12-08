@@ -4,6 +4,7 @@ import sqlite3
 from flask import Flask, g, jsonify, request
 
 import clients
+import events
 from obs import setup_observability
 
 DB_PATH = os.getenv("DB_PATH", "orders.db")
@@ -121,7 +122,9 @@ def create_reservation():
             pass
         return jsonify({"error": "gagal menyimpan reservasi"}), 500
 
-    return jsonify(fetch(rid)), 201
+    row = fetch(rid)
+    events.publish("reservation.created", row, g.trace_id)
+    return jsonify(row), 201
 
 
 @app.get("/v1/reservations/<int:rid>")
@@ -154,9 +157,12 @@ def complete_reservation(rid):
         return unavailable(exc)
 
     if resp.status_code == 201:
-        return jsonify(update(rid, "SELESAI", "LUNAS")), 200
+        body = update(rid, "SELESAI", "LUNAS")
+        events.publish("reservation.completed", body, g.trace_id)
+        return jsonify(body), 200
     if resp.status_code == 402:
         body = update(rid, "SELESAI", "GAGAL")
+        events.publish("reservation.completed", body, g.trace_id)
         body["error"] = "pembayaran gagal, reservasi selesai tetapi belum lunas"
         return jsonify(body), 402
     return jsonify({"error": "gagal memproses pembayaran"}), 502
@@ -189,7 +195,9 @@ def cancel_reservation(rid):
         return unavailable(exc)
 
     new_payment = "DIKEMBALIKAN" if refunded else row["payment_status"]
-    return jsonify(update(rid, "DIBATALKAN", new_payment)), 200
+    body = update(rid, "DIBATALKAN", new_payment)
+    events.publish("reservation.cancelled", body, g.trace_id)
+    return jsonify(body), 200
 
 
 if __name__ == "__main__":
