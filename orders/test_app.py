@@ -4,10 +4,17 @@ import tempfile
 os.environ["DB_PATH"] = os.path.join(tempfile.mkdtemp(), "test.db")
 
 import clients  # noqa: E402
+import events  # noqa: E402
+import pytest  # noqa: E402
 from app import app  # noqa: E402
 
 client = app.test_client()
 BODY = {"treatment_id": 1, "therapist_id": 1, "slot_start": "2026-12-10T09:00:00"}
+
+
+@pytest.fixture(autouse=True)
+def no_broker(monkeypatch):
+    monkeypatch.setattr(events, "publish", lambda *args, **kwargs: True)
 
 
 class Fake:
